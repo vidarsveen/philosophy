@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Philosophy Learning Hub</title>
+    <title>Western Philosophy Timeline</title>
     <style>
         * {
             margin: 0;
@@ -15,74 +15,183 @@
             font-family: 'Georgia', serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            overflow-x: hidden;
             color: #333;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        header {
+        .header {
             text-align: center;
             color: white;
-            padding: 40px 20px;
-            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.2);
         }
 
-        header h1 {
-            font-size: 3em;
+        .header h1 {
+            font-size: 2.5em;
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
-        header p {
-            font-size: 1.2em;
+        .header p {
+            font-size: 1.1em;
             font-style: italic;
         }
 
-        .philosophers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
+        .timeline-container {
+            position: relative;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 60px 20px 40px;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
         }
 
-        .philosopher-card {
+        .timeline-wrapper {
+            position: relative;
+            min-width: max-content;
+            padding: 0 50px;
+        }
+
+        .timeline-line {
+            position: relative;
+            height: 4px;
             background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 80px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .century-marker {
+            position: absolute;
+            top: -30px;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .philosopher {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
             cursor: pointer;
+            z-index: 10;
         }
 
-        .philosopher-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        .philosopher-dot {
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            margin: 0 auto;
         }
 
-        .philosopher-card.expanded {
-            grid-column: 1 / -1;
-        }
-
-        .philosopher-header {
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+        .philosopher:hover .philosopher-dot {
+            transform: scale(1.3);
+            background: #FFA500;
         }
 
         .philosopher-name {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #667eea;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .philosopher:hover .philosopher-name {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .philosopher-dates {
+            font-size: 0.75em;
+            color: #666;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .info-box {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .info-box.active {
+            transform: translateY(0);
+        }
+
+        .info-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .info-box-title {
+            flex: 1;
+        }
+
+        .info-box-title h2 {
             font-size: 1.8em;
             color: #667eea;
             margin-bottom: 5px;
         }
 
-        .philosopher-dates {
+        .info-box-dates {
             font-size: 0.9em;
             color: #666;
             font-style: italic;
+        }
+
+        .close-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #667eea;
+            transform: rotate(90deg);
         }
 
         .philosophy-direction {
@@ -96,10 +205,13 @@
             font-weight: bold;
         }
 
-        .philosopher-bio {
+        .info-content {
             line-height: 1.6;
-            margin: 15px 0;
             color: #555;
+        }
+
+        .info-content p {
+            margin-bottom: 15px;
         }
 
         .key-ideas {
@@ -142,162 +254,558 @@
             border-radius: 5px;
         }
 
-        footer {
+        .scroll-hint {
             text-align: center;
             color: white;
-            padding: 20px;
-            margin-top: 40px;
+            padding: 10px;
             font-size: 0.9em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
         }
 
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 2em;
+            .header h1 {
+                font-size: 1.8em;
             }
 
-            .philosophers-grid {
-                grid-template-columns: 1fr;
+            .philosopher-name {
+                font-size: 0.75em;
+                padding: 6px 10px;
+                min-width: 100px;
             }
 
-            .philosopher-card.expanded {
-                grid-column: 1;
+            .info-box {
+                max-height: 75vh;
+            }
+
+            .info-box-title h2 {
+                font-size: 1.5em;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Philosophy Learning Hub</h1>
-            <p>Explore the minds that shaped human thought</p>
-        </header>
+    <div class="header">
+        <h1>Western Philosophy Timeline</h1>
+        <p>1200 - Present Day</p>
+    </div>
 
-        <div class="philosophers-grid">
-            <!-- Philosopher 1: Søren Kierkegaard -->
-            <div class="philosopher-card">
-                <div class="philosopher-header">
-                    <h2 class="philosopher-name">Søren Kierkegaard</h2>
-                    <div class="philosopher-dates">1813 - 1855</div>
-                    <span class="philosophy-direction">Existentialism</span>
-                </div>
-                <div class="philosopher-bio">
-                    <p>Often considered the first existentialist philosopher, Kierkegaard was a Danish philosopher who emphasized individual existence, freedom, and choice. He believed that truth is subjective and that each person must find their own meaning in life.</p>
-                </div>
-                <div class="famous-quote">
-                    "Life can only be understood backwards; but it must be lived forwards."
-                </div>
-                <div class="key-ideas">
-                    <h3>Key Ideas:</h3>
-                    <ul>
-                        <li><strong>Leap of Faith:</strong> True faith requires a passionate commitment beyond rational proof</li>
-                        <li><strong>Three Stages of Life:</strong> Aesthetic (pleasure-seeking), Ethical (duty), and Religious (faith)</li>
-                        <li><strong>Existential Angst:</strong> Anxiety arises from freedom and the responsibility of choice</li>
-                        <li><strong>Subjectivity:</strong> "Truth is subjectivity" - personal experience is paramount</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="scroll-hint">← Scroll horizontally to explore →</div>
 
-            <!-- Philosopher 2: Friedrich Nietzsche -->
-            <div class="philosopher-card">
-                <div class="philosopher-header">
-                    <h2 class="philosopher-name">Friedrich Nietzsche</h2>
-                    <div class="philosopher-dates">1844 - 1900</div>
-                    <span class="philosophy-direction">Nihilism & Existentialism</span>
-                </div>
-                <div class="philosopher-bio">
-                    <p>A German philosopher who challenged traditional morality and religion. Nietzsche proclaimed "God is dead" and urged individuals to create their own values and become "übermensch" (overman). His work profoundly influenced existentialism and postmodern philosophy.</p>
-                </div>
-                <div class="famous-quote">
-                    "He who has a why to live can bear almost any how."
-                </div>
-                <div class="key-ideas">
-                    <h3>Key Ideas:</h3>
-                    <ul>
-                        <li><strong>Will to Power:</strong> The fundamental driving force in humans is the desire to assert and enhance one's power</li>
-                        <li><strong>Eternal Recurrence:</strong> Live as if you had to repeat your life infinitely</li>
-                        <li><strong>Master-Slave Morality:</strong> Critique of traditional morality as a "slave" morality</li>
-                        <li><strong>Übermensch:</strong> The ideal human who creates their own values and meaning</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Philosopher 3: Immanuel Kant -->
-            <div class="philosopher-card">
-                <div class="philosopher-header">
-                    <h2 class="philosopher-name">Immanuel Kant</h2>
-                    <div class="philosopher-dates">1724 - 1804</div>
-                    <span class="philosophy-direction">Deontological Ethics</span>
-                </div>
-                <div class="philosopher-bio">
-                    <p>A German philosopher who revolutionized philosophy with his "Critique of Pure Reason." Kant argued that morality is based on rational principles, not consequences. His categorical imperative became a cornerstone of ethical philosophy.</p>
-                </div>
-                <div class="famous-quote">
-                    "Act only according to that maxim whereby you can at the same time will that it should become a universal law."
-                </div>
-                <div class="key-ideas">
-                    <h3>Key Ideas:</h3>
-                    <ul>
-                        <li><strong>Categorical Imperative:</strong> Act according to principles that could be universal laws</li>
-                        <li><strong>Duty-Based Ethics:</strong> Morality is about doing one's duty, not seeking good outcomes</li>
-                        <li><strong>Autonomy:</strong> Rational beings are self-governing and deserve respect</li>
-                        <li><strong>Transcendental Idealism:</strong> We can only know things as they appear to us, not as they are in themselves</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Philosopher 4: John Stuart Mill -->
-            <div class="philosopher-card">
-                <div class="philosopher-header">
-                    <h2 class="philosopher-name">John Stuart Mill</h2>
-                    <div class="philosopher-dates">1806 - 1873</div>
-                    <span class="philosophy-direction">Utilitarianism</span>
-                </div>
-                <div class="philosopher-bio">
-                    <p>An English philosopher and political economist, Mill refined utilitarianism into a sophisticated ethical system. He championed individual liberty and argued that actions are right if they promote happiness and wrong if they produce the reverse.</p>
-                </div>
-                <div class="famous-quote">
-                    "It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied."
-                </div>
-                <div class="key-ideas">
-                    <h3>Key Ideas:</h3>
-                    <ul>
-                        <li><strong>Greatest Happiness Principle:</strong> Actions are right in proportion to their promotion of happiness</li>
-                        <li><strong>Quality vs. Quantity:</strong> Higher pleasures (intellectual) are superior to lower ones (physical)</li>
-                        <li><strong>Harm Principle:</strong> Individual liberty should only be limited to prevent harm to others</li>
-                        <li><strong>Social Liberty:</strong> Protection from tyranny of the majority</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Philosopher 5: René Descartes -->
-            <div class="philosopher-card">
-                <div class="philosopher-header">
-                    <h2 class="philosopher-name">René Descartes</h2>
-                    <div class="philosopher-dates">1596 - 1650</div>
-                    <span class="philosophy-direction">Rationalism</span>
-                </div>
-                <div class="philosopher-bio">
-                    <p>A French philosopher and mathematician, often called the "Father of Modern Philosophy." Descartes sought certainty through systematic doubt and rational analysis. His method of doubt led to his famous conclusion "I think, therefore I am."</p>
-                </div>
-                <div class="famous-quote">
-                    "Cogito, ergo sum" (I think, therefore I am)
-                </div>
-                <div class="key-ideas">
-                    <h3>Key Ideas:</h3>
-                    <ul>
-                        <li><strong>Method of Doubt:</strong> Systematically doubt everything to find certain knowledge</li>
-                        <li><strong>Mind-Body Dualism:</strong> The mind and body are separate substances</li>
-                        <li><strong>Innate Ideas:</strong> Some knowledge is inherent in the mind, not derived from experience</li>
-                        <li><strong>Mathematical Method:</strong> Philosophy should be based on clear and distinct ideas like mathematics</li>
-                    </ul>
-                </div>
+    <div class="timeline-container" id="timelineContainer">
+        <div class="timeline-wrapper">
+            <div class="timeline-line" id="timelineLine">
+                <!-- Century markers will be added by JavaScript -->
             </div>
         </div>
-
-        <footer>
-            <p>Philosophy Learning Hub - Exploring the greatest minds in philosophical thought</p>
-            <p>Click on any philosopher card to explore their ideas</p>
-        </footer>
     </div>
+
+    <div class="info-box" id="infoBox">
+        <div class="info-box-header">
+            <div class="info-box-title">
+                <h2 id="infoName"></h2>
+                <div class="info-box-dates" id="infoDates"></div>
+                <span class="philosophy-direction" id="infoDirection"></span>
+            </div>
+            <button class="close-btn" onclick="closeInfoBox()">×</button>
+        </div>
+        <div class="info-content" id="infoContent"></div>
+    </div>
+
+    <script>
+        const philosophers = [
+            {
+                name: "Thomas Aquinas",
+                birth: 1225,
+                death: 1274,
+                direction: "Scholasticism",
+                bio: "Italian Dominican friar and priest who synthesized Aristotelian philosophy with Christian theology. His work became the foundation of Catholic theology and natural law theory.",
+                quote: "To one who has faith, no explanation is necessary. To one without faith, no explanation is possible.",
+                ideas: [
+                    "<strong>Five Ways:</strong> Five logical arguments for the existence of God",
+                    "<strong>Natural Law:</strong> Moral principles derived from human nature and reason",
+                    "<strong>Faith and Reason:</strong> Belief that faith and reason complement each other",
+                    "<strong>Essence and Existence:</strong> Distinction between what something is and that it is"
+                ]
+            },
+            {
+                name: "William of Ockham",
+                birth: 1287,
+                death: 1347,
+                direction: "Nominalism",
+                bio: "English Franciscan friar and scholastic philosopher known for Occam's Razor. He challenged the papacy and argued for the separation of church and state.",
+                quote: "Entities should not be multiplied without necessity.",
+                ideas: [
+                    "<strong>Occam's Razor:</strong> The simplest explanation is usually the correct one",
+                    "<strong>Nominalism:</strong> Universals are just names, only individual things exist",
+                    "<strong>Divine Command Theory:</strong> Morality depends on God's will",
+                    "<strong>Empiricism:</strong> Knowledge comes primarily from sensory experience"
+                ]
+            },
+            {
+                name: "René Descartes",
+                birth: 1596,
+                death: 1650,
+                direction: "Rationalism",
+                bio: "French philosopher and mathematician, often called the 'Father of Modern Philosophy.' He sought certainty through systematic doubt and rational analysis.",
+                quote: "Cogito, ergo sum (I think, therefore I am)",
+                ideas: [
+                    "<strong>Method of Doubt:</strong> Systematically doubt everything to find certain knowledge",
+                    "<strong>Mind-Body Dualism:</strong> The mind and body are separate substances",
+                    "<strong>Innate Ideas:</strong> Some knowledge is inherent in the mind",
+                    "<strong>Mathematical Method:</strong> Philosophy should be based on clear and distinct ideas"
+                ]
+            },
+            {
+                name: "Baruch Spinoza",
+                birth: 1632,
+                death: 1677,
+                direction: "Rationalism & Pantheism",
+                bio: "Dutch philosopher of Portuguese-Jewish origin who developed a radical rationalist philosophy. He equated God with Nature and challenged traditional religious views.",
+                quote: "The highest activity a human being can attain is learning for understanding, because to understand is to be free.",
+                ideas: [
+                    "<strong>Substance Monism:</strong> Only one substance exists - God/Nature",
+                    "<strong>Determinism:</strong> Everything happens by necessity",
+                    "<strong>Parallelism:</strong> Mind and body don't interact but run in parallel",
+                    "<strong>Intellectual Love:</strong> Understanding nature leads to freedom and joy"
+                ]
+            },
+            {
+                name: "John Locke",
+                birth: 1632,
+                death: 1704,
+                direction: "Empiricism & Liberalism",
+                bio: "English philosopher and physician, known as the 'Father of Liberalism.' His ideas on natural rights and government consent influenced the Enlightenment and democratic revolutions.",
+                quote: "No man's knowledge here can go beyond his experience.",
+                ideas: [
+                    "<strong>Tabula Rasa:</strong> The mind is a blank slate at birth",
+                    "<strong>Natural Rights:</strong> Life, liberty, and property are fundamental rights",
+                    "<strong>Social Contract:</strong> Government derives legitimacy from the consent of the governed",
+                    "<strong>Empiricism:</strong> All knowledge comes from experience"
+                ]
+            },
+            {
+                name: "David Hume",
+                birth: 1711,
+                death: 1776,
+                direction: "Empiricism & Skepticism",
+                bio: "Scottish Enlightenment philosopher who questioned causation, induction, and the self. His skeptical empiricism profoundly influenced later philosophy.",
+                quote: "Reason is, and ought only to be the slave of the passions.",
+                ideas: [
+                    "<strong>Problem of Induction:</strong> We cannot justify inferring the future from the past",
+                    "<strong>Causation:</strong> We only observe constant conjunction, not necessary connection",
+                    "<strong>Bundle Theory:</strong> The self is just a collection of perceptions",
+                    "<strong>Is-Ought Problem:</strong> You cannot derive 'ought' from 'is'"
+                ]
+            },
+            {
+                name: "Immanuel Kant",
+                birth: 1724,
+                death: 1804,
+                direction: "Deontological Ethics",
+                bio: "German philosopher who revolutionized philosophy with his critical philosophy. He synthesized rationalism and empiricism and developed influential theories of ethics and knowledge.",
+                quote: "Act only according to that maxim whereby you can at the same time will that it should become a universal law.",
+                ideas: [
+                    "<strong>Categorical Imperative:</strong> Act according to principles that could be universal laws",
+                    "<strong>Transcendental Idealism:</strong> We can only know things as they appear to us",
+                    "<strong>Synthetic A Priori:</strong> Knowledge that is both informative and necessary",
+                    "<strong>Autonomy:</strong> Rational beings are self-governing and deserve respect"
+                ]
+            },
+            {
+                name: "Georg W.F. Hegel",
+                birth: 1770,
+                death: 1831,
+                direction: "German Idealism",
+                bio: "German philosopher who developed a comprehensive dialectical system. His ideas about history, consciousness, and the state influenced political theory and philosophy.",
+                quote: "The owl of Minerva spreads its wings only with the falling of the dusk.",
+                ideas: [
+                    "<strong>Dialectic:</strong> Progress through thesis, antithesis, and synthesis",
+                    "<strong>Absolute Idealism:</strong> Reality is the self-realization of absolute spirit",
+                    "<strong>Master-Slave Dialectic:</strong> Consciousness develops through struggle for recognition",
+                    "<strong>Historical Progress:</strong> History is the progressive realization of freedom"
+                ]
+            },
+            {
+                name: "John Stuart Mill",
+                birth: 1806,
+                death: 1873,
+                direction: "Utilitarianism",
+                bio: "English philosopher and political economist who refined utilitarianism. He championed individual liberty and argued for the greatest happiness principle.",
+                quote: "It is better to be a human being dissatisfied than a pig satisfied.",
+                ideas: [
+                    "<strong>Greatest Happiness Principle:</strong> Actions are right in proportion to their promotion of happiness",
+                    "<strong>Quality vs. Quantity:</strong> Higher pleasures are superior to lower ones",
+                    "<strong>Harm Principle:</strong> Individual liberty should only be limited to prevent harm to others",
+                    "<strong>Social Liberty:</strong> Protection from tyranny of the majority"
+                ]
+            },
+            {
+                name: "Søren Kierkegaard",
+                birth: 1813,
+                death: 1855,
+                direction: "Existentialism",
+                bio: "Danish philosopher often considered the first existentialist. He emphasized individual existence, freedom, choice, and the subjective nature of truth.",
+                quote: "Life can only be understood backwards; but it must be lived forwards.",
+                ideas: [
+                    "<strong>Leap of Faith:</strong> True faith requires passionate commitment beyond rational proof",
+                    "<strong>Three Stages of Life:</strong> Aesthetic, Ethical, and Religious",
+                    "<strong>Existential Angst:</strong> Anxiety arises from freedom and responsibility",
+                    "<strong>Subjectivity:</strong> Truth is subjectivity - personal experience is paramount"
+                ]
+            },
+            {
+                name: "Karl Marx",
+                birth: 1818,
+                death: 1883,
+                direction: "Dialectical Materialism",
+                bio: "German philosopher, economist, and political theorist. His critique of capitalism and theory of historical materialism profoundly influenced politics and economics.",
+                quote: "The philosophers have only interpreted the world, in various ways. The point, however, is to change it.",
+                ideas: [
+                    "<strong>Historical Materialism:</strong> Economic base determines social and political superstructure",
+                    "<strong>Class Struggle:</strong> History is the history of class conflicts",
+                    "<strong>Alienation:</strong> Workers are alienated from their labor under capitalism",
+                    "<strong>Dialectical Materialism:</strong> Material conditions drive historical change dialectically"
+                ]
+            },
+            {
+                name: "Friedrich Nietzsche",
+                birth: 1844,
+                death: 1900,
+                direction: "Nihilism & Existentialism",
+                bio: "German philosopher who challenged traditional morality and religion. He proclaimed 'God is dead' and urged individuals to create their own values.",
+                quote: "He who has a why to live can bear almost any how.",
+                ideas: [
+                    "<strong>Will to Power:</strong> The fundamental driving force in humans",
+                    "<strong>Eternal Recurrence:</strong> Live as if you had to repeat your life infinitely",
+                    "<strong>Master-Slave Morality:</strong> Critique of traditional morality",
+                    "<strong>Übermensch:</strong> The ideal human who creates their own values"
+                ]
+            },
+            {
+                name: "Edmund Husserl",
+                birth: 1859,
+                death: 1938,
+                direction: "Phenomenology",
+                bio: "German philosopher who founded phenomenology. He sought to study consciousness and experience as they present themselves, without presuppositions.",
+                quote: "To the things themselves!",
+                ideas: [
+                    "<strong>Phenomenology:</strong> Study of structures of consciousness and experience",
+                    "<strong>Intentionality:</strong> Consciousness is always consciousness of something",
+                    "<strong>Epoché:</strong> Bracketing presuppositions to examine pure experience",
+                    "<strong>Life-World:</strong> The pre-scientific world of immediate experience"
+                ]
+            },
+            {
+                name: "John Dewey",
+                birth: 1859,
+                death: 1952,
+                direction: "Pragmatism",
+                bio: "American philosopher and educational reformer. He developed pragmatism and instrumental logic, emphasizing the practical consequences of ideas.",
+                quote: "We do not learn from experience... we learn from reflecting on experience.",
+                ideas: [
+                    "<strong>Instrumentalism:</strong> Ideas are instruments for problem-solving",
+                    "<strong>Democracy as Education:</strong> Democratic participation requires education",
+                    "<strong>Experiential Learning:</strong> Learning through doing and reflection",
+                    "<strong>Inquiry:</strong> Knowledge develops through experimental inquiry"
+                ]
+            },
+            {
+                name: "Bertrand Russell",
+                birth: 1872,
+                death: 1970,
+                direction: "Analytic Philosophy",
+                bio: "British philosopher, logician, and social critic. He made groundbreaking contributions to logic, philosophy of mathematics, and analytic philosophy.",
+                quote: "The whole problem with the world is that fools and fanatics are always so certain of themselves, and wiser people so full of doubts.",
+                ideas: [
+                    "<strong>Logical Atomism:</strong> Reality consists of atomic facts",
+                    "<strong>Theory of Descriptions:</strong> Analysis of how language refers to reality",
+                    "<strong>Mathematical Logic:</strong> Mathematics can be reduced to logic",
+                    "<strong>Empiricism:</strong> Knowledge is based on sensory experience and logic"
+                ]
+            },
+            {
+                name: "Martin Heidegger",
+                birth: 1889,
+                death: 1976,
+                direction: "Existential Phenomenology",
+                bio: "German philosopher whose work is central to existentialism and phenomenology. He explored the meaning of Being and human existence.",
+                quote: "The most thought-provoking thing in our thought-provoking time is that we are still not thinking.",
+                ideas: [
+                    "<strong>Being-in-the-world:</strong> Humans are fundamentally situated in a world",
+                    "<strong>Dasein:</strong> The mode of being characteristic of humans",
+                    "<strong>Being-toward-death:</strong> Awareness of mortality shapes authentic existence",
+                    "<strong>The Question of Being:</strong> We must ask what it means for something to be"
+                ]
+            },
+            {
+                name: "Ludwig Wittgenstein",
+                birth: 1889,
+                death: 1951,
+                direction: "Analytic Philosophy",
+                bio: "Austrian-British philosopher who revolutionized philosophy of language twice - first with logical atomism, then with ordinary language philosophy.",
+                quote: "Whereof one cannot speak, thereof one must be silent.",
+                ideas: [
+                    "<strong>Language Games:</strong> Meaning is determined by use in specific contexts",
+                    "<strong>Family Resemblance:</strong> Concepts are linked by overlapping similarities",
+                    "<strong>Private Language Argument:</strong> A purely private language is impossible",
+                    "<strong>Limits of Language:</strong> The limits of my language are the limits of my world"
+                ]
+            },
+            {
+                name: "Jean-Paul Sartre",
+                birth: 1905,
+                death: 1980,
+                direction: "Existentialism",
+                bio: "French philosopher and writer, a leading figure in existentialism. He emphasized radical freedom, responsibility, and the individual's creation of meaning.",
+                quote: "Existence precedes essence.",
+                ideas: [
+                    "<strong>Radical Freedom:</strong> Humans are 'condemned to be free'",
+                    "<strong>Bad Faith:</strong> Self-deception about one's freedom and responsibility",
+                    "<strong>Being-for-itself:</strong> Human consciousness is characterized by nothingness",
+                    "<strong>Authenticity:</strong> Living in accordance with one's freedom and responsibility"
+                ]
+            },
+            {
+                name: "Simone de Beauvoir",
+                birth: 1908,
+                death: 1986,
+                direction: "Existential Feminism",
+                bio: "French philosopher and feminist theorist. Her groundbreaking work 'The Second Sex' analyzed women's oppression and became foundational to feminist philosophy.",
+                quote: "One is not born, but rather becomes, a woman.",
+                ideas: [
+                    "<strong>The Other:</strong> Women are constructed as the 'Other' to men's 'Subject'",
+                    "<strong>Social Construction:</strong> Gender is socially constructed, not biologically determined",
+                    "<strong>Existential Freedom:</strong> Women must claim their freedom and transcendence",
+                    "<strong>Ethics of Ambiguity:</strong> We must acknowledge the ambiguity of human existence"
+                ]
+            },
+            {
+                name: "Hannah Arendt",
+                birth: 1906,
+                death: 1975,
+                direction: "Political Philosophy",
+                bio: "German-American political theorist who analyzed totalitarianism, authority, and the nature of power. Her work on the banality of evil remains influential.",
+                quote: "The sad truth is that most evil is done by people who never make up their minds to be good or evil.",
+                ideas: [
+                    "<strong>Banality of Evil:</strong> Great evil can arise from thoughtless bureaucracy",
+                    "<strong>Vita Activa:</strong> Labor, work, and action are distinct human activities",
+                    "<strong>Plurality:</strong> Political life requires recognition of human plurality",
+                    "<strong>Totalitarianism:</strong> Analysis of modern totalitarian regimes"
+                ]
+            },
+            {
+                name: "Michel Foucault",
+                birth: 1926,
+                death: 1984,
+                direction: "Post-structuralism",
+                bio: "French philosopher and historian of ideas. He analyzed power, knowledge, discourse, and the construction of social institutions.",
+                quote: "Power is everywhere; not because it embraces everything, but because it comes from everywhere.",
+                ideas: [
+                    "<strong>Power/Knowledge:</strong> Power and knowledge are inseparably linked",
+                    "<strong>Discourse:</strong> Language and practices shape what can be thought and said",
+                    "<strong>Genealogy:</strong> Historical analysis of how concepts emerge",
+                    "<strong>Biopower:</strong> Modern power operates through control of bodies and populations"
+                ]
+            },
+            {
+                name: "John Rawls",
+                birth: 1921,
+                death: 2002,
+                direction: "Political Liberalism",
+                bio: "American moral and political philosopher. His theory of justice as fairness revitalized political philosophy and influenced debates about social justice.",
+                quote: "Justice is the first virtue of social institutions.",
+                ideas: [
+                    "<strong>Veil of Ignorance:</strong> Design society without knowing your position in it",
+                    "<strong>Original Position:</strong> Hypothetical situation for deriving principles of justice",
+                    "<strong>Two Principles of Justice:</strong> Equal basic liberties and fair equality of opportunity",
+                    "<strong>Overlapping Consensus:</strong> Agreement on justice despite diverse values"
+                ]
+            },
+            {
+                name: "Jacques Derrida",
+                birth: 1930,
+                death: 2004,
+                direction: "Deconstruction",
+                bio: "French philosopher who developed deconstruction. He challenged traditional assumptions about meaning, presence, and the stability of concepts.",
+                quote: "There is nothing outside the text.",
+                ideas: [
+                    "<strong>Deconstruction:</strong> Revealing hidden assumptions in texts and concepts",
+                    "<strong>Différance:</strong> Meaning is always deferred and differentiated",
+                    "<strong>Binary Oppositions:</strong> Concepts depend on hierarchical oppositions",
+                    "<strong>Logocentrism:</strong> Western philosophy's privilege of speech and presence"
+                ]
+            },
+            {
+                name: "Jürgen Habermas",
+                birth: 1929,
+                death: null,
+                direction: "Critical Theory",
+                bio: "German philosopher and sociologist, associated with the Frankfurt School. He developed the theory of communicative action and discourse ethics.",
+                quote: "The conviction that justice can be achieved only within a communicative framework.",
+                ideas: [
+                    "<strong>Communicative Action:</strong> Rational agreement through dialogue",
+                    "<strong>Discourse Ethics:</strong> Moral norms require rational consensus",
+                    "<strong>Public Sphere:</strong> Space for rational-critical debate",
+                    "<strong>Lifeworld and System:</strong> Tension between lived experience and institutional systems"
+                ]
+            },
+            {
+                name: "Martha Nussbaum",
+                birth: 1947,
+                death: null,
+                direction: "Virtue Ethics & Capabilities",
+                bio: "American philosopher working on ethics, political philosophy, and philosophy of emotions. She developed the capabilities approach with Amartya Sen.",
+                quote: "The humanities are not just about the past; they are about human possibility.",
+                ideas: [
+                    "<strong>Capabilities Approach:</strong> Justice requires enabling human capabilities",
+                    "<strong>Central Capabilities:</strong> List of essential human functionings",
+                    "<strong>Cosmopolitanism:</strong> We have obligations to all humanity",
+                    "<strong>Emotions and Ethics:</strong> Emotions are essential to moral reasoning"
+                ]
+            },
+            {
+                name: "Judith Butler",
+                birth: 1956,
+                death: null,
+                direction: "Post-structuralist Feminism",
+                bio: "American philosopher and gender theorist. Their work on gender performativity transformed feminist philosophy and queer theory.",
+                quote: "Gender is an identity tenuously constituted in time, instituted in an exterior space through a stylized repetition of acts.",
+                ideas: [
+                    "<strong>Gender Performativity:</strong> Gender is constituted through repeated performances",
+                    "<strong>Heteronormative Matrix:</strong> Gender norms enforce heterosexuality",
+                    "<strong>Precarity:</strong> Some lives are more vulnerable and less grievable",
+                    "<strong>Butler's Ethics:</strong> Recognition and vulnerability are central to ethics"
+                ]
+            },
+            {
+                name: "Slavoj Žižek",
+                birth: 1949,
+                death: null,
+                direction: "Hegelian-Lacanian Theory",
+                bio: "Slovenian philosopher and cultural critic. He combines Hegelian dialectics, Lacanian psychoanalysis, and Marxist critique to analyze ideology and culture.",
+                quote: "We feel free because we lack the very language to articulate our unfreedom.",
+                ideas: [
+                    "<strong>Ideology:</strong> Ideology structures our reality, not just our beliefs",
+                    "<strong>The Real:</strong> The traumatic kernel that resists symbolization",
+                    "<strong>Sublime Object:</strong> Objects that embody impossible jouissance",
+                    "<strong>Perverted Core:</strong> Capitalist ideology masks its contradictions"
+                ]
+            }
+        ];
+
+        // Calculate timeline width based on years (1200-2025)
+        const startYear = 1200;
+        const endYear = 2025;
+        const totalYears = endYear - startYear;
+        const pixelsPerYear = 3; // Adjust for comfortable spacing
+        const timelineWidth = totalYears * pixelsPerYear;
+
+        // Set timeline width
+        document.getElementById('timelineLine').style.width = timelineWidth + 'px';
+
+        // Add century markers
+        const timelineLine = document.getElementById('timelineLine');
+        for (let year = 1200; year <= 2000; year += 100) {
+            const marker = document.createElement('div');
+            marker.className = 'century-marker';
+            const position = ((year - startYear) / totalYears) * 100;
+            marker.style.left = position + '%';
+            marker.textContent = year;
+            timelineLine.appendChild(marker);
+        }
+
+        // Add "2000s" marker
+        const marker2000s = document.createElement('div');
+        marker2000s.className = 'century-marker';
+        marker2000s.style.left = ((2000 - startYear) / totalYears) * 100 + '%';
+        marker2000s.textContent = '2000s';
+        timelineLine.appendChild(marker2000s);
+
+        // Add philosophers to timeline
+        philosophers.forEach(philosopher => {
+            const birthPosition = ((philosopher.birth - startYear) / totalYears) * 100;
+
+            const philDiv = document.createElement('div');
+            philDiv.className = 'philosopher';
+            philDiv.style.left = birthPosition + '%';
+
+            const dot = document.createElement('div');
+            dot.className = 'philosopher-dot';
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'philosopher-name';
+            const deathYear = philosopher.death || 'Present';
+            nameDiv.innerHTML = `${philosopher.name}<span class="philosopher-dates">${philosopher.birth}–${deathYear}</span>`;
+
+            philDiv.appendChild(dot);
+            philDiv.appendChild(nameDiv);
+
+            philDiv.onclick = () => showInfo(philosopher);
+
+            timelineLine.appendChild(philDiv);
+        });
+
+        function showInfo(philosopher) {
+            document.getElementById('infoName').textContent = philosopher.name;
+            const deathYear = philosopher.death || 'Present';
+            document.getElementById('infoDates').textContent = `${philosopher.birth} - ${deathYear}`;
+            document.getElementById('infoDirection').textContent = philosopher.direction;
+
+            let content = `<p>${philosopher.bio}</p>`;
+            content += `<div class="famous-quote">${philosopher.quote}</div>`;
+            content += `<div class="key-ideas"><h3>Key Ideas:</h3><ul>`;
+            philosopher.ideas.forEach(idea => {
+                content += `<li>${idea}</li>`;
+            });
+            content += `</ul></div>`;
+
+            document.getElementById('infoContent').innerHTML = content;
+            document.getElementById('infoBox').classList.add('active');
+        }
+
+        function closeInfoBox() {
+            document.getElementById('infoBox').classList.remove('active');
+        }
+
+        // Close info box when clicking outside
+        document.getElementById('infoBox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeInfoBox();
+            }
+        });
+
+        // Allow scrolling the timeline with touch/drag
+        const timelineContainer = document.getElementById('timelineContainer');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        timelineContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - timelineContainer.offsetLeft;
+            scrollLeft = timelineContainer.scrollLeft;
+        });
+
+        timelineContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        timelineContainer.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        timelineContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - timelineContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            timelineContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
 </body>
 </html>
