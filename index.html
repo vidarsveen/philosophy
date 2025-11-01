@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philosophy Learning Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .philosophers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .philosopher-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .philosopher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .philosopher-card.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .philosopher-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .philosopher-name {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .philosopher-dates {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .philosophy-direction {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .philosopher-bio {
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .key-ideas {
+            margin-top: 20px;
+        }
+
+        .key-ideas h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .key-ideas ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-ideas li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .key-ideas li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .famous-quote {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .philosophers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosopher-card.expanded {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Philosophy Learning Hub</h1>
+            <p>Explore the minds that shaped human thought</p>
+        </header>
+
+        <div class="philosophers-grid">
+            <!-- Philosopher 1: Søren Kierkegaard -->
+            <div class="philosopher-card">
+                <div class="philosopher-header">
+                    <h2 class="philosopher-name">Søren Kierkegaard</h2>
+                    <div class="philosopher-dates">1813 - 1855</div>
+                    <span class="philosophy-direction">Existentialism</span>
+                </div>
+                <div class="philosopher-bio">
+                    <p>Often considered the first existentialist philosopher, Kierkegaard was a Danish philosopher who emphasized individual existence, freedom, and choice. He believed that truth is subjective and that each person must find their own meaning in life.</p>
+                </div>
+                <div class="famous-quote">
+                    "Life can only be understood backwards; but it must be lived forwards."
+                </div>
+                <div class="key-ideas">
+                    <h3>Key Ideas:</h3>
+                    <ul>
+                        <li><strong>Leap of Faith:</strong> True faith requires a passionate commitment beyond rational proof</li>
+                        <li><strong>Three Stages of Life:</strong> Aesthetic (pleasure-seeking), Ethical (duty), and Religious (faith)</li>
+                        <li><strong>Existential Angst:</strong> Anxiety arises from freedom and the responsibility of choice</li>
+                        <li><strong>Subjectivity:</strong> "Truth is subjectivity" - personal experience is paramount</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Philosopher 2: Friedrich Nietzsche -->
+            <div class="philosopher-card">
+                <div class="philosopher-header">
+                    <h2 class="philosopher-name">Friedrich Nietzsche</h2>
+                    <div class="philosopher-dates">1844 - 1900</div>
+                    <span class="philosophy-direction">Nihilism & Existentialism</span>
+                </div>
+                <div class="philosopher-bio">
+                    <p>A German philosopher who challenged traditional morality and religion. Nietzsche proclaimed "God is dead" and urged individuals to create their own values and become "übermensch" (overman). His work profoundly influenced existentialism and postmodern philosophy.</p>
+                </div>
+                <div class="famous-quote">
+                    "He who has a why to live can bear almost any how."
+                </div>
+                <div class="key-ideas">
+                    <h3>Key Ideas:</h3>
+                    <ul>
+                        <li><strong>Will to Power:</strong> The fundamental driving force in humans is the desire to assert and enhance one's power</li>
+                        <li><strong>Eternal Recurrence:</strong> Live as if you had to repeat your life infinitely</li>
+                        <li><strong>Master-Slave Morality:</strong> Critique of traditional morality as a "slave" morality</li>
+                        <li><strong>Übermensch:</strong> The ideal human who creates their own values and meaning</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Philosopher 3: Immanuel Kant -->
+            <div class="philosopher-card">
+                <div class="philosopher-header">
+                    <h2 class="philosopher-name">Immanuel Kant</h2>
+                    <div class="philosopher-dates">1724 - 1804</div>
+                    <span class="philosophy-direction">Deontological Ethics</span>
+                </div>
+                <div class="philosopher-bio">
+                    <p>A German philosopher who revolutionized philosophy with his "Critique of Pure Reason." Kant argued that morality is based on rational principles, not consequences. His categorical imperative became a cornerstone of ethical philosophy.</p>
+                </div>
+                <div class="famous-quote">
+                    "Act only according to that maxim whereby you can at the same time will that it should become a universal law."
+                </div>
+                <div class="key-ideas">
+                    <h3>Key Ideas:</h3>
+                    <ul>
+                        <li><strong>Categorical Imperative:</strong> Act according to principles that could be universal laws</li>
+                        <li><strong>Duty-Based Ethics:</strong> Morality is about doing one's duty, not seeking good outcomes</li>
+                        <li><strong>Autonomy:</strong> Rational beings are self-governing and deserve respect</li>
+                        <li><strong>Transcendental Idealism:</strong> We can only know things as they appear to us, not as they are in themselves</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Philosopher 4: John Stuart Mill -->
+            <div class="philosopher-card">
+                <div class="philosopher-header">
+                    <h2 class="philosopher-name">John Stuart Mill</h2>
+                    <div class="philosopher-dates">1806 - 1873</div>
+                    <span class="philosophy-direction">Utilitarianism</span>
+                </div>
+                <div class="philosopher-bio">
+                    <p>An English philosopher and political economist, Mill refined utilitarianism into a sophisticated ethical system. He championed individual liberty and argued that actions are right if they promote happiness and wrong if they produce the reverse.</p>
+                </div>
+                <div class="famous-quote">
+                    "It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied."
+                </div>
+                <div class="key-ideas">
+                    <h3>Key Ideas:</h3>
+                    <ul>
+                        <li><strong>Greatest Happiness Principle:</strong> Actions are right in proportion to their promotion of happiness</li>
+                        <li><strong>Quality vs. Quantity:</strong> Higher pleasures (intellectual) are superior to lower ones (physical)</li>
+                        <li><strong>Harm Principle:</strong> Individual liberty should only be limited to prevent harm to others</li>
+                        <li><strong>Social Liberty:</strong> Protection from tyranny of the majority</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Philosopher 5: René Descartes -->
+            <div class="philosopher-card">
+                <div class="philosopher-header">
+                    <h2 class="philosopher-name">René Descartes</h2>
+                    <div class="philosopher-dates">1596 - 1650</div>
+                    <span class="philosophy-direction">Rationalism</span>
+                </div>
+                <div class="philosopher-bio">
+                    <p>A French philosopher and mathematician, often called the "Father of Modern Philosophy." Descartes sought certainty through systematic doubt and rational analysis. His method of doubt led to his famous conclusion "I think, therefore I am."</p>
+                </div>
+                <div class="famous-quote">
+                    "Cogito, ergo sum" (I think, therefore I am)
+                </div>
+                <div class="key-ideas">
+                    <h3>Key Ideas:</h3>
+                    <ul>
+                        <li><strong>Method of Doubt:</strong> Systematically doubt everything to find certain knowledge</li>
+                        <li><strong>Mind-Body Dualism:</strong> The mind and body are separate substances</li>
+                        <li><strong>Innate Ideas:</strong> Some knowledge is inherent in the mind, not derived from experience</li>
+                        <li><strong>Mathematical Method:</strong> Philosophy should be based on clear and distinct ideas like mathematics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Philosophy Learning Hub - Exploring the greatest minds in philosophical thought</p>
+            <p>Click on any philosopher card to explore their ideas</p>
+        </footer>
+    </div>
+</body>
+</html>
